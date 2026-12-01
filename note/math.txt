@@ -42,9 +42,19 @@ a cross b = det | i  j  k  |
                 | b1 b2 b3 |
      = (a2*b3 - a3*b2)*i - (a1*b3 - a3*b1)*j + (a1*b2 - a2*b1)*k
 
+# (a cross b) dot a = 0
+# (a cross b) dot b = 0
+# (a cross b) 同时垂直于a和b
+// (a cross b) dot a = (a2*b3 - a3*b2)*a1 - (a1*b3 - a3*b1)*a2 + (a1*b2 - a2*b1)*a3
+//                   = a1*a2*b3 - a1*a3*b2 - a1*a2*b3 + a2*a3*b1 + a1*a3*b2 - a2*a3*b1
+//                   = 0
+// (a cross b) dot b = (a2*b3 - a3*b2)*b1 - (a1*b3 - a3*b1)*b2 + (a1*b2 - a2*b1)*b3 
+//                   = a2*b1*b3 - a3*b1*b2 - a1*b2*b3 + a3*b1*b2 + a1*b2*b3 - a2*b1*b3
+//                   = 0
+
 # 向量三重积恒等式
-((a cross b) cross c) = (a dot c)*b - (b dot c)*a
-(a cross (b cross c)) = (a dot c)*b - (a dot b)*c
+# ((a cross b) cross c) = (a dot c)*b - (b dot c)*a
+# (a cross (b cross c)) = (a dot c)*b - (a dot b)*c
 
 // ((a cross b) cross c) = det | i               j                k               |
 //                             | (a2*b3 - a3*b2) -(a1*b3 - a3*b1) (a1*b2 - a2*b1) |
@@ -69,6 +79,14 @@ a cross b = det | i  j  k  |
 // (a cross (b cross c)) = -((b cross c) cross a)
 //                       = -((a dot b)*c - (a dot c)*b)
 //                       = (a dot c)*b - (a dot b)*c
+//
+// (b cross c) 垂直于b, c所在的平面, 再与a叉乘，结果便回到这个平面内, 同时垂直于a
+// 右边写成b, c的线性组合，正好体现这一点
+
+# n为单位向量, 提取向量v垂直于n的分量 =  n cross (v cross n)
+//  n cross (v cross n) = (n dot n)*v - (n dot v)*n
+//                      = v - (n dot v)*n
+//   表示v在以n为法线的平面上的投影, 也是v垂直于n的分量
 
 ==============================================================================
 -*- 四元数 -*-
@@ -195,7 +213,7 @@ Q^-1 = Q`/|Q|^2
        = -(v(n) dot v(v)) + a*v(v) + (v(n) cross v(v))
 
    Q*V*Q` = a*(-(v(n) dot v(v)))
-            - ((a*v(v) + (v(n) cross v(v)) dot (-v(n)))
+            - ((a*v(v) + (v(n) cross v(v))) dot (-v(n)))
             + (-(v(n) dot v(v)))*(-v(n))
             + a*(a*v(v) + (v(n) cross v(v)))
             + ((a*v(v) + (v(n) cross v(v))) cross (-v(n)))
@@ -203,16 +221,36 @@ Q^-1 = Q`/|Q|^2
             +a*(v(v) dot v(n)) + (v(n) dot (v(n) cross v(v)))
             +(v(n) dot v(v))*v(n)
             + a^2*v(v) + a*(v(n) cross v(v))
-            - a*(v(v) cross v(n)) - (v(n) cross v(v))) cross v(n))
+            - a*(v(v) cross v(n)) - ((v(n) cross v(v)) cross v(n))
           = (v(n) dot (v(n) cross v(v)))
             +(v(n) dot v(v))*v(n)
             +a^2*v(v)
             +2*a*(v(n) cross v(v))
-            -(v(n) cross v(v))) cross v(n))
+            -((v(n) cross v(v)) cross v(n))
           = (v(n) dot v(v))*v(n)
             +a^2*v(v)
             +2*a*(v(n) cross v(v))
-            -(v(n) cross v(v))) cross v(n))
+            -((v(n) cross v(v)) cross v(n))
+          = (v(n) dot v(v))*v(n)
+            +a^2*v(v)
+            +2*a*(v(n) cross v(v))
+            -(v(n) cross (v(v) cross v(n)))
+          = (v(n) dot v(v))*v(n)
+            +a^2*v(v)
+            +2*a*(v(n) cross v(v))
+            -((v(n) dot v(n))*v(v) - (v(n) dot v(v))*v(n))
+          = (a^2 - (v(n) dot v(n)))*v(v)
+            +2*(v(n) dot v(v))*v(n)
+            +2*a*(v(n) cross v(v))
+          = (1 - 2*(v(n) dot v(n)))*v(v)
+            +2*(v(n) dot v(v))*v(n)
+            +2*a*(v(n) cross v(v))
+          = v(v) + 2*((v(n) dot v(v))*v(n) - (v(n) dot v(n))*v(v))
+            +2*a*(v(n) cross v(v))
+          = v(v) + 2*(v(n) cross (v(n) cross v(v)))
+            +2*a*(v(n) cross v(v))
+    令v(t) = 2*(v(n) cross v(v))
+    Q*V*Q` = v(v) + a*v(t) + v(n) cross v(t)
 
 
 // 考虑变换W = Q*V*Q`, 其中Q是一个单位四元数
