@@ -67,6 +67,11 @@ git remote set-url origin <url>
     git fetch
     git checkout dev
 
+*. 从当前提交创建分支并切换过去
+    git switch -c <new_branch>
+*. 从本地分支创建分支并切换过去
+    git switch -c <new_branch> <base_branch> 
+
 *. 建立远程分支
     git push -u(--set-upstream) origin dev
 *. 删除远程分支
