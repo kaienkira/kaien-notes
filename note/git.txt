@@ -73,6 +73,7 @@ git remote set-url origin <url>
     git switch -c <new_branch> <base_branch> 
 
 *. 建立远程分支
+    git push -u origin HEAD
     git push -u(--set-upstream) origin dev
 *. 删除远程分支
     git push origin :dev
