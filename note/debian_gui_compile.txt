@@ -106,7 +106,7 @@ rm -f "$GUI_ROOT_DIR"/lib/libexpat.la
 
 # libffi
 git clone https://github.com/libffi/libffi.git
-git checkout v3.8.2
+git checkout v3.8.3
 ./autogen.sh
 mkdir build && cd build
 ../configure \

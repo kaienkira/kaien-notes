@@ -92,7 +92,12 @@ require("lazy").setup({
     },
     {
         "mason-org/mason.nvim",
-        opts = {},
+        opts = {
+            registries = {
+                "github:kaienkira/mason-registry",
+                "github:mason-org/mason-registry",
+            },
+        },
     },
     {
         "mason-org/mason-lspconfig.nvim",
