@@ -3,10 +3,14 @@ echo none > /sys/class/leds/PWR/trigger
 echo none > /sys/class/leds/ACT/trigger
 vim /boot/firmware/config.txt
     [all]
+    # power led
     dtparam=pwr_led_trigger=none
     dtparam=pwr_led_activelow=off
+    # act led
     dtparam=act_led_trigger=none
     dtparam=act_led_activelow=off
+    # eth led
+    dtparam=eth_led0=4
 
 *. temperature monitor
     sudo vcgencmd measure_temp
