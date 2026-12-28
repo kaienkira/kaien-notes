@@ -206,7 +206,7 @@ rm -f "$GUI_ROOT_DIR"/lib/libpng*.la
 
 # libjpeg-turbo
 git clone https://github.com/libjpeg-turbo/libjpeg-turbo.git
-git checkout 3.2.1
+git checkout 3.2.2
 cmake \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$GUI_ROOT_DIR" \
